@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beli Lisensi Resmi - TMStreamer</title>
+    <style>
+        :root {
+            --bg-main: #090d16;
+            --bg-card: #111827;
+            --border: #1f2937;
+            --accent: #3b82f6;
+            --green: #10b981;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+        header {
+            background: #0d1320;
+            border-bottom: 1px solid var(--border);
+            padding: 16px 20px;
+        }
+        .nav {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 1.3rem; font-weight: 800; color: #fff; text-decoration: none; }
+        .logo span { color: var(--accent); }
+        .back-link { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; }
+        .back-link:hover { color: #fff; }
+        .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .title { text-align: center; margin-bottom: 36px; }
+        .title h1 { font-size: 2rem; margin-bottom: 8px; }
+        .title p { color: var(--text-muted); }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 36px;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+        }
+        .card.pro { border: 2px solid var(--accent); }
+        .price { font-size: 2rem; font-weight: 800; margin: 12px 0; }
+        .list { list-style: none; color: var(--text-muted); font-size: 0.92rem; margin-bottom: 20px; }
+        .list li { margin-bottom: 8px; }
+        .list li::before { content: "✓ "; color: var(--green); font-weight: bold; }
+        .order-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+        .order-box h2 { font-size: 1.3rem; margin-bottom: 16px; }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 6px; }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #374151;
+            background: #090d16;
+            color: #fff;
+            font-size: 0.95rem;
+        }
+        .btn-wa {
+            width: 100%;
+            padding: 14px;
+            background: var(--green);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        .btn-wa:hover { background: #059669; }
+        .note { font-size: 0.8rem; color: var(--text-muted); margin-top: 12px; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav">
+            <a href="index.html" class="logo">TM<span>Streamer</span></a>
+            <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="title">
+            <h1>Aktivasi Lisensi TMStreamer</h1>
+            <p>Pilih paket lisensi dan masukkan Hardware ID perangkat Anda untuk mendapatkan file aktivasi</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Lisensi Personal</h3>
+                <div class="price">Rp 350.000</div>
+                <ul class="list">
+                    <li>Aktif permanen untuk 1 perangkat</li>
+                    <li>Output HDMI 1080p 60Hz penuh</li>
+                    <li>Streaming RTMP / SRT lokal</li>
+                    <li>Gratis update firmware minor</li>
+                </ul>
+            </div>
+            <div class="card pro">
+                <h3>Lisensi Pro / Event</h3>
+                <div class="price">Rp 650.000</div>
+                <ul class="list">
+                    <li>Semua fitur Lisensi Personal</li>
+                    <li>Multi-stream & rekam lokal bersamaan</li>
+                    <li>Gratis semua major firmware update</li>
+                    <li>Prioritas remote support</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="order-box">
+            <h2>Form Pemesanan Lisensi</h2>
+            <div class="form-group">
+                <label>Pilih Paket Lisensi</label>
+                <select id="paket">
+                    <option value="Lisensi Personal (Rp 350.000)">Lisensi Personal - Rp 350.000</option>
+                    <option value="Lisensi Pro / Event (Rp 650.000)">Lisensi Pro / Event - Rp 650.000</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Nama Pembeli / Tim</label>
+                <input type="text" id="nama" placeholder="Contoh: Budi FPV">
+            </div>
+            <div class="form-group">
+                <label>Hardware ID / Serial Perangkat</label>
+                <input type="text" id="hwid" placeholder="Lihat di Web Dashboard TMStreamer">
+            </div>
+            <button class="btn-wa" onclick="kirimWA()">Pesan & Bayar via WhatsApp</button>
+            <p class="note">File kunci lisensi akan dikirim setelah konfirmasi pembayaran via QRIS / Transfer Bank.</p>
+        </div>
+    </div>
+
+    <script>
+        function kirimWA() {
+            // GANTI NOMOR WHATSAPP DI BAWAH INI (awali 62)
+            const nomorWA = "6281234567890";
+            
+            const paket = document.getElementById("paket").value;
+            const nama = document.getElementById("nama").value.trim() || "-";
+            const hwid = document.getElementById("hwid").value.trim() || "Belum diisi";
+
+            const pesan = `Halo Admin TMStreamer, saya ingin membeli lisensi:%0A%0A` +
+                          `*Paket:* ${paket}%0A` +
+                          `*Nama:* ${nama}%0A` +
+                          `*Hardware ID:* ${hwid}%0A%0A` +
+                          `Mohon info rekening / QRIS pembayarannya.`;
+
+            window.open(`https://wa.me{nomorWA}?text=${pesan}`, "_blank");
+        }
+    </script>
+
+</body>
+</html>
