@@ -11,16 +11,17 @@
             --border: #1f2937;
             --accent: #3b82f6;
             --green: #10b981;
+            --green-hover: #059669;
             --text-main: #f3f4f6;
             --text-muted: #9ca3af;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: 'Segoe UI', system-ui, sans-serif;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             background-color: var(--bg-main);
             color: var(--text-main);
             line-height: 1.6;
-            padding-bottom: 50px;
+            padding-bottom: 60px;
         }
         header {
             background: #0d1320;
@@ -80,6 +81,7 @@
             font-size: 0.95rem;
         }
         .btn-wa {
+            display: block;
             width: 100%;
             padding: 14px;
             background: var(--green);
@@ -88,10 +90,12 @@
             border-radius: 8px;
             font-size: 1rem;
             font-weight: 700;
+            text-align: center;
+            text-decoration: none;
             cursor: pointer;
-            margin-top: 8px;
+            margin-top: 12px;
         }
-        .btn-wa:hover { background: #059669; }
+        .btn-wa:hover { background: var(--green-hover); }
         .note { font-size: 0.8rem; color: var(--text-muted); margin-top: 12px; text-align: center; }
     </style>
 </head>
@@ -107,7 +111,7 @@
     <div class="container">
         <div class="title">
             <h1>Aktivasi Lisensi TMStreamer</h1>
-            <p>Pilih paket lisensi dan masukkan Hardware ID perangkat Anda untuk mendapatkan file aktivasi</p>
+            <p>Pilih paket lisensi dan masukkan Hardware ID perangkat Anda untuk mendapatkan kunci aktivasi</p>
         </div>
 
         <div class="grid">
@@ -137,41 +141,47 @@
             <h2>Form Pemesanan Lisensi</h2>
             <div class="form-group">
                 <label>Pilih Paket Lisensi</label>
-                <select id="paket">
+                <select id="paket" onchange="updateLinkWA()">
                     <option value="Lisensi Personal (Rp 350.000)">Lisensi Personal - Rp 350.000</option>
                     <option value="Lisensi Pro / Event (Rp 650.000)">Lisensi Pro / Event - Rp 650.000</option>
                 </select>
             </div>
             <div class="form-group">
                 <label>Nama Pembeli / Tim</label>
-                <input type="text" id="nama" placeholder="Contoh: Budi FPV">
+                <input type="text" id="nama" placeholder="Contoh: Budi FPV" oninput="updateLinkWA()">
             </div>
             <div class="form-group">
                 <label>Hardware ID / Serial Perangkat</label>
-                <input type="text" id="hwid" placeholder="Lihat di Web Dashboard TMStreamer">
+                <input type="text" id="hwid" placeholder="Lihat di Web Dashboard TMStreamer" oninput="updateLinkWA()">
             </div>
-            <button class="btn-wa" onclick="kirimWA()">Pesan & Bayar via WhatsApp</button>
+            
+            <a id="tombol-wa" href="#" target="_blank" class="btn-wa">💬 Beli & Konfirmasi via WhatsApp</a>
+            
             <p class="note">File kunci lisensi akan dikirim setelah konfirmasi pembayaran via QRIS / Transfer Bank.</p>
         </div>
     </div>
 
     <script>
-        function kirimWA() {
-            // GANTI NOMOR WHATSAPP DI BAWAH INI (awali 62)
-            const nomorWA = "6281234567890";
-            
+        // GANTI NOMOR WHATSAPP DI BAWAH INI (Gunakan awalan 62, tanpa + atau 0)
+        const NOMOR_WA = "6289994424444";
+
+        function updateLinkWA() {
             const paket = document.getElementById("paket").value;
             const nama = document.getElementById("nama").value.trim() || "-";
             const hwid = document.getElementById("hwid").value.trim() || "Belum diisi";
 
-            const pesan = `Halo Admin TMStreamer, saya ingin membeli lisensi:%0A%0A` +
-                          `*Paket:* ${paket}%0A` +
-                          `*Nama:* ${nama}%0A` +
-                          `*Hardware ID:* ${hwid}%0A%0A` +
-                          `Mohon info rekening / QRIS pembayarannya.`;
+            const teks = "Halo Admin TMStreamer, saya ingin membeli lisensi:\n\n" +
+                         "*Paket:* " + paket + "\n" +
+                         "*Nama:* " + nama + "\n" +
+                         "*Hardware ID:* " + hwid + "\n\n" +
+                         "Mohon info pembayaran (QRIS / Transfer).";
 
-            window.open(`https://wa.me{nomorWA}?text=${pesan}`, "_blank");
+            const urlWA = "https://whatsapp.com" + NOMOR_WA + "&text=" + encodeURIComponent(teks);
+            document.getElementById("tombol-wa").href = urlWA;
         }
+
+        // Jalankan saat halaman pertama kali dibuka
+        updateLinkWA();
     </script>
 
 </body>
